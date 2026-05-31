@@ -1,0 +1,88 @@
+# 简化版 DRG 分组规则示例（基于国家医保局 DRG 分组规范简化）
+# 实际生产环境需使用完整的 GB/T14358-2021 分组方案
+
+mdc_list:
+  - code: MDC01
+    name: 神经系统疾病
+    adrg_list:
+      - code: ADRG01
+        name: 脑外伤
+        drg_list:
+          - code: DRG001
+            name: 脑外伤开颅手术
+            weight: 6.5
+            average_cost: 38000
+            primary_diagnosis_codes: ['S06.0', 'S06.1', 'S06.2']
+            procedure_codes: ['01.24', '01.25', '01.26']
+            requires_procedure: true
+          - code: DRG002
+            name: 脑外伤保守治疗
+            weight: 1.8
+            average_cost: 8500
+            primary_diagnosis_codes: ['S06.0', 'S06.1', 'S06.2']
+            requires_procedure: false
+  - code: MDC10
+    name: 内分泌、营养和代谢疾病
+    adrg_list:
+      - code: ADRG10
+        name: 糖尿病
+        drg_list:
+          - code: DRG100
+            name: 糖尿病 WITH 急性并发症
+            weight: 2.1
+            average_cost: 12000
+            primary_diagnosis_codes: ['E10.0', 'E10.1', 'E11.0', 'E11.1']
+            secondary_diagnosis_required_codes: ['E10.6', 'E11.6']
+            requires_procedure: false
+          - code: DRG101
+            name: 糖尿病 без осложнений
+            weight: 1.5
+            average_cost: 7500
+            primary_diagnosis_codes: ['E10.9', 'E11.9', 'E13.9']
+            requires_procedure: false
+  - code: MDC11
+    name: 消化系统疾病
+    adrg_list:
+      - code: ADRG11
+        name: 阑尾疾病
+        drg_list:
+          - code: DRG110
+            name: 阑尾切除术
+            weight: 2.8
+            average_cost: 15000
+            primary_diagnosis_codes: ['K35.0', 'K35.1', 'K35.2', 'K35.3']
+            procedure_codes: ['47.01', '47.09', '47.11']
+            requires_procedure: true
+          - code: DRG111
+            name: 阑尾炎保守治疗
+            weight: 1.2
+            average_cost: 5500
+            primary_diagnosis_codes: ['K35.0', 'K35.1', 'K35.2', 'K35.3']
+            requires_procedure: false
+
+icd10_map:
+  'S06.0': {name: '脑震荡', chapter: '神经系统损伤'}
+  'S06.1': {name: '外伤性脑肿胀', chapter: '神经系统损伤'}
+  'S06.2': {name: '脑挫伤', chapter: '神经系统损伤'}
+  'E10.0': {name: '1型糖尿病 WITH 酮症酸中毒', chapter: '内分泌'}
+  'E10.1': {name: '1型糖尿病 WITH 肾并发症', chapter: '内分泌'}
+  'E10.6': {name: '1型糖尿病 WITH 其他并发症', chapter: '内分泌'}
+  'E10.9': {name: '1型糖尿病 без осложнений', chapter: '内分泌'}
+  'E11.0': {name: '2型糖尿病 WITH 酮症酸中毒', chapter: '内分泌'}
+  'E11.1': {name: '2型糖尿病 WITH 肾并发症', chapter: '内分泌'}
+  'E11.6': {name: '2型糖尿病 WITH 其他并发症', chapter: '内分泌'}
+  'E11.9': {name: '2型糖尿病 без осложнений', chapter: '内分泌'}
+  'E13.9': {name: '其他特指糖尿病 без осложнений', chapter: '内分泌'}
+  'K35.0': {name: '急性阑尾炎伴有弥漫性腹膜炎', chapter: '消化系统'}
+  'K35.1': {name: '急性阑尾炎伴有腹膜脓肿', chapter: '消化系统'}
+  'K35.2': {name: '急性阑尾炎伴有普遍性腹膜炎', chapter: '消化系统'}
+  'K35.3': {name: '急性阑尾炎伴有腹膜炎', chapter: '消化系统'}
+
+icd9cm3_map:
+  '01.24': {name: '颅骨切开术', category: '神经外科手术'}
+  '01.25': {name: '脑切开术', category: '神经外科手术'}
+  '01.26': {name: '脑叶切开术', category: '神经外科手术'}
+  '45.41': {name: '甲状腺部分切除术', category: '内分泌手术'}
+  '47.01': {name: '腹腔镜阑尾切除术', category: '阑尾手术'}
+  '47.09': {name: '阑尾切除术', category: '阑尾手术'}
+  '47.11': {name: '阑尾脓肿引流', category: '阑尾手术'}

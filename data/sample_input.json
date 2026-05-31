@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "primary_diagnosis": "E11.9",
+      "diagnosis_name": "2型糖尿病 без осложнений",
+      "procedures": []
+    },
+    {
+      "primary_diagnosis": "K35.3",
+      "diagnosis_name": "急性阑尾炎伴有腹膜炎",
+      "procedures": ["47.01"]
+    },
+    {
+      "primary_diagnosis": "S06.0",
+      "diagnosis_name": "脑震荡",
+      "procedures": ["01.24"]
+    }
+  ]
+}
